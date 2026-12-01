@@ -2,7 +2,6 @@
 from __future__ import annotations
 
 import re
-from pathlib import Path
 
 import numpy as np
 import pandas as pd
@@ -11,6 +10,7 @@ from src.agents import critic, exit_monitor
 from src.agents import retriever as retriever_agent
 from src.agents.desk import Desk, mask_pattern
 from src.catalysts.calendar import Catalysts, fno_expiries
+from src.config import Config
 from src.contracts import Citation, CriticReview, Evidence, EvidenceSummary, ExitDecision
 from src.features import setups
 from src.llm.client import render
@@ -365,7 +365,7 @@ def test_masked_desk_keeps_a_generic_first_word():
         "Company X gained; the state of the market is calm"
 
 
-UNIVERSE = pd.read_csv(Path(__file__).resolve().parents[1] / "data" / "manual" / "universe.csv",
+UNIVERSE = pd.read_csv(Config.load().manual_dir / "universe.csv",
                        keep_default_na=False, dtype=str).set_index("symbol")
 
 
